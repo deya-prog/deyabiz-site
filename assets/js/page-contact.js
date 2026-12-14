@@ -28,22 +28,24 @@ class Component extends DCLogic {
       if (e && e.preventDefault) e.preventDefault();
       const form = e && e.target;
       if (!form || this.state.sending) return;
-      const data = {};
-      new FormData(form).forEach((v, k) => { data[k] = v; });
-      data['合作方式'] = mode || '未選';
-      data['想要的品類'] = catList.filter((c) => picked[c]).join('、') || '未選';
-      data._subject = 'deyabiz.com 企業詢價：' + (data['公司名稱'] || '');
-      data._template = 'table';
-      data._captcha = 'false';
+      const company = (form.querySelector('[name="公司名稱"]') || {}).value || '';
+      const extra = {
+        '合作方式': mode || '未選',
+        '想要的品類': catList.filter((c) => picked[c]).join('、') || '未選',
+        _subject: 'deyabiz.com 企業詢價：' + company,
+        _template: 'table',
+        _captcha: 'false',
+        _next: 'https://deyabiz.com/contact/thanks/'
+      };
+      Object.keys(extra).forEach((k) => {
+        let input = form.querySelector('input[type="hidden"][name="' + k + '"]');
+        if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = k; form.appendChild(input); }
+        input.value = extra[k];
+      });
+      form.setAttribute('action', 'https://formsubmit.co/sales@deya.tw');
+      form.setAttribute('method', 'POST');
+      HTMLFormElement.prototype.submit.call(form);
       this.setState({ sending: true, error: '' });
-      fetch('https://formsubmit.co/ajax/sales@deya.tw', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      }).then((r) => r.json()).then((j) => {
-        if (String(j.success) === 'true') this.setState({ sent: true, sending: false });
-        else throw new Error(j.message || 'failed');
-      }).catch(() => this.setState({ sending: false, error: '這次沒有送出成功。請改寄 sales@deya.tw，或撥 02-8751-5757。' }));
     };
     const reset = () => this.setState({ sent: false, sending: false, error: '', mode: '', cats: {} });
     return { accent, modes, cats, sent, notSent: !sent, submit, reset, submitLabel: st.sending ? '送出中…' : '送出需求', error: st.error || '', hasError: !!st.error };
