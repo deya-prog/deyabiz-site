@@ -1,0 +1,11 @@
+/* deyabiz.com — shared styles. Page layouts live inline in each page. */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+img,video{max-width:100%}
+button{font-family:inherit}
+[data-dc-on-click]{cursor:pointer}
+:focus-visible{outline:2px solid #1E3A32;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:480px){
+  #dc-root h1{font-size:32px !important}
+  #dc-root h2{font-size:26px !important}
+}
