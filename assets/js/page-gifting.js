@@ -4,7 +4,8 @@ class Component extends DCLogic {
     const accent = this.props.accent ?? '#1E3A32';
     const st = this.state || {};
     const cat = st.cat || '全部';
-    const quote = st.quote || {};
+    const stored = (() => { try { return JSON.parse(localStorage.getItem('deyabiz.quote') || '{}') || {}; } catch (e) { return {}; } })();
+    const quote = st.quote || stored;
     const items = [
       { id: 'tote', cat: '托特與提袋', name: 'Carbon tote 碳足跡托特包', note: '碳足跡 1.13 kg CO₂e／件，第三方查證', price: 690, img: '/assets/media/product-carbon-tote.jpg', alt: '黑色 Carbon tote 碳足跡托特包，印有鯨魚與 Save Our Oceans，提帶寫著 I HAVE A DREAM' },
       { id: 'essence', cat: '後背包', name: 'Essence 極簡回收機能背包', note: '回收材料，16 吋筆電', price: 2980, img: '/assets/media/product-essence.jpg', alt: '縫上台大 EMBA 徽章的 Essence 極簡回收機能背包', tag: '聯名實例｜台大 EMBA' },
@@ -30,14 +31,21 @@ class Component extends DCLogic {
         hasImg: !!p.img,
         noImg: !p.img,
         priceText: p.price ? 'NT$' + String(p.price).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '洽業務',
-        toggle: () => this.setState({ quote: Object.assign({}, quote, { [p.id]: !on }) }),
+        toggle: () => {
+          const next = Object.assign({}, quote);
+          if (on) delete next[p.id]; else next[p.id] = p.name;
+          try { localStorage.setItem('deyabiz.quote', JSON.stringify(next)); } catch (e) {}
+          this.setState({ quote: next });
+        },
         cta: on ? '已加入詢價清單' : '加入詢價清單',
         bg: on ? accent : '#FFFFFF',
         fg: on ? '#FFFFFF' : accent
       });
     });
-    const quoteCount = Object.keys(quote).filter((k) => quote[k]).length;
-    return { accent, filters, products, quoteCount };
+    const quoteNames = items.filter((p) => quote[p.id]).map((p) => p.name);
+    const quoteCount = quoteNames.length;
+    const quoteShort = quoteNames.slice(0, 2).join('、') + (quoteCount > 2 ? ' 等' : '');
+    return { accent, filters, products, quoteCount, quoteShort, hasQuote: quoteCount > 0 };
   }
 }
 window.DC.mount(Component, { accent: '#1E3A32' });

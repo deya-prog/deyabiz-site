@@ -138,7 +138,7 @@ summary{cursor:pointer}
 <h2 style="margin:0;font-size:clamp(28px,3vw,42px);line-height:1.25;font-weight:900">每一款都能加 logo。</h2>
 <p style="margin:12px 0 0;font-size:16px;color:#4A504C">材料、產地與碳足跡資料，在提案時一起提供。</p>
 </div>
-<a href="/contact/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#F3F5F2;color:#151816;font-size:15px;font-weight:700;text-decoration:none">詢價清單 <span style="background:#1E3A32;color:#FFFFFF;border-radius:999px;min-width:28px;padding:2px 9px;text-align:center">0</span> 送出詢價 →</a>
+<a href="/contact/#inquiry" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#F3F5F2;color:#151816;font-size:15px;font-weight:700;text-decoration:none">詢價清單 <span style="background:#1E3A32;color:#FFFFFF;border-radius:999px;min-width:28px;padding:2px 9px;text-align:center">0</span> 送出詢價 →</a>
 </div>
 <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
 
@@ -266,6 +266,7 @@ summary{cursor:pointer}
 </div>
 
 </div>
+
 </section>
 
 <section id="process" style="max-width:1280px;margin:0 auto;padding:88px 32px">
@@ -441,7 +442,7 @@ summary{cursor:pointer}
 <h2 style="margin:0;font-size:clamp(28px,3vw,42px);line-height:1.25;font-weight:900">每一款都能加 logo。</h2>
 <p style="margin:12px 0 0;font-size:16px;color:#4A504C">材料、產地與碳足跡資料，在提案時一起提供。</p>
 </div>
-<a href="/contact/" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#F3F5F2;color:#151816;font-size:15px;font-weight:700;text-decoration:none">詢價清單 <span style="background:{{accent}};color:#FFFFFF;border-radius:999px;min-width:28px;padding:2px 9px;text-align:center">{{quoteCount}}</span> 送出詢價 →</a>
+<a href="/contact/#inquiry" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;background:#F3F5F2;color:#151816;font-size:15px;font-weight:700;text-decoration:none">詢價清單 <span style="background:{{accent}};color:#FFFFFF;border-radius:999px;min-width:28px;padding:2px 9px;text-align:center">{{quoteCount}}</span> 送出詢價 →</a>
 </div>
 <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
@@ -463,6 +464,11 @@ summary{cursor:pointer}
 </div>
 </sc-for>
 </div>
+<sc-if value="{{hasQuote}}" hint-placeholder-val="{{ false }}">
+<div style="position:sticky;bottom:16px;z-index:5;margin-top:28px;display:flex;justify-content:center;pointer-events:none">
+<a href="/contact/#inquiry" style="pointer-events:auto;display:inline-flex;align-items:center;gap:14px;max-width:100%;min-height:56px;padding:0 8px 0 22px;border-radius:999px;background:#12241E;color:#FFFFFF;box-shadow:0 12px 32px rgba(18,36,30,.28);text-decoration:none"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;font-weight:700">詢價清單 {{quoteCount}} 項｜{{quoteShort}}</span><span style="flex:none;background:#FFFFFF;color:#12241E;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800">送出詢價 →</span></a>
+</div>
+</sc-if>
 </section>
 
 <section id="process" style="max-width:1280px;margin:0 auto;padding:88px 32px">
@@ -534,6 +540,6 @@ summary{cursor:pointer}
 </template>
 <script src="/assets/js/morphdom.min.js?v=6b42cf4c" defer></script>
 <script src="/assets/js/dc.js?v=8c47f29e" defer></script>
-<script src="/assets/js/page-gifting.js?v=04647821" defer></script>
+<script src="/assets/js/page-gifting.js?v=d3b0cbdf" defer></script>
 </body>
 </html>

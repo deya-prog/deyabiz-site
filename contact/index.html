@@ -97,11 +97,12 @@ input,select,textarea{font-family:inherit;font-size:16px;color:#151816}
 <div id="form" style="flex:1 1 560px;min-width:0;background:#F3F5F2;border-radius:24px;padding:36px">
 
 
-<form data-dc-on-submit="0" style="display:flex;flex-direction:column;gap:22px">
+<form id="inquiry" data-dc-on-submit="0" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:24px">
 <div style="display:flex;flex-direction:column;gap:6px">
 <p style="margin:0;font-size:22px;font-weight:900">專案需求</p>
 <p style="margin:0;font-size:15px;color:#4A504C">也可以直接寫信到 <a href="mailto:sales@deya.tw" style="color:#1E3A32;font-weight:700;text-decoration:underline">sales@deya.tw</a></p>
 </div>
+
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><label for="f-name" style="font-size:14px;font-weight:700">姓名＊</label><input id="f-name" name="姓名" type="text" autocomplete="name" required="" style="min-height:48px;border:1px solid #C9D1CB;border-radius:12px;padding:0 14px;background:#FFFFFF"></div>
 <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><label for="f-company" style="font-size:14px;font-weight:700">公司名稱＊</label><input id="f-company" name="公司名稱" type="text" autocomplete="organization" required="" style="min-height:48px;border:1px solid #C9D1CB;border-radius:12px;padding:0 14px;background:#FFFFFF"></div>
@@ -293,11 +294,19 @@ input,select,textarea{font-family:inherit;font-size:16px;color:#151816}
 </div>
 </sc-if>
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
-<form onSubmit="{{submit}}" style="display:flex;flex-direction:column;gap:22px">
+<form id="inquiry" onSubmit="{{submit}}" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:24px">
 <div style="display:flex;flex-direction:column;gap:6px">
 <p style="margin:0;font-size:22px;font-weight:900">專案需求</p>
 <p style="margin:0;font-size:15px;color:#4A504C">也可以直接寫信到 <a href="mailto:sales@deya.tw" style="color:{{accent}};font-weight:700;text-decoration:underline">sales@deya.tw</a></p>
 </div>
+<sc-if value="{{hasQuote}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF;border:1.5px solid {{accent}};border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px">
+<p style="margin:0;font-size:14px;font-weight:800;color:{{accent}}">您的詢價清單（{{quoteCount}} 項）</p>
+<p style="margin:0;font-size:15px;line-height:1.7">{{quoteText}}</p>
+<p style="margin:0;font-size:13px;color:#646B66">會隨需求單一起送出，數量與交期請寫在下方。 <button type="button" onClick="{{clearQuote}}" style="background:none;border:none;padding:0;color:{{accent}};font-size:13px;font-weight:700;font-family:inherit;text-decoration:underline;cursor:pointer">清除清單</button></p>
+<input type="hidden" name="詢價品項" value="{{quoteText}}">
+</div>
+</sc-if>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><label for="f-name" style="font-size:14px;font-weight:700">姓名＊</label><input id="f-name" name="姓名" type="text" autocomplete="name" required="" style="min-height:48px;border:1px solid #C9D1CB;border-radius:12px;padding:0 14px;background:#FFFFFF"></div>
 <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:6px"><label for="f-company" style="font-size:14px;font-weight:700">公司名稱＊</label><input id="f-company" name="公司名稱" type="text" autocomplete="organization" required="" style="min-height:48px;border:1px solid #C9D1CB;border-radius:12px;padding:0 14px;background:#FFFFFF"></div>
@@ -395,6 +404,6 @@ input,select,textarea{font-family:inherit;font-size:16px;color:#151816}
 </template>
 <script src="/assets/js/morphdom.min.js?v=6b42cf4c" defer></script>
 <script src="/assets/js/dc.js?v=8c47f29e" defer></script>
-<script src="/assets/js/page-contact.js?v=8ecb08ce" defer></script>
+<script src="/assets/js/page-contact.js?v=9452669f" defer></script>
 </body>
 </html>
