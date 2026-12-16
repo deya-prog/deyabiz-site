@@ -34,7 +34,7 @@ class Component extends DCLogic {
       const form = e && e.target;
       if (!form || this.state.sending) return;
       const body = new URLSearchParams();
-      new FormData(form).forEach((v, k) => { if (typeof v === 'string') body.append(k, v); });
+      new FormData(form).forEach((v, k) => { if (typeof v === 'string' && v.trim() && v !== '請選擇') body.append(k, v.trim()); });
       body.set('合作方式', mode || '未選');
       body.set('想要的品類', catList.filter((c) => picked[c]).join('、') || '未選');
       body.set('來源頁面', document.referrer || location.href);
