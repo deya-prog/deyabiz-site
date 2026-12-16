@@ -33,25 +33,27 @@ class Component extends DCLogic {
       if (e && e.preventDefault) e.preventDefault();
       const form = e && e.target;
       if (!form || this.state.sending) return;
-      const company = (form.querySelector('[name="公司名稱"]') || {}).value || '';
-      const extra = {
-        '合作方式': mode || '未選',
-        '想要的品類': catList.filter((c) => picked[c]).join('、') || '未選',
-        _subject: 'deyabiz.com 企業詢價：' + company,
-        _template: 'table',
-        _captcha: 'false',
-        _next: 'https://deyabiz.com/contact/thanks/'
+      const body = new URLSearchParams();
+      new FormData(form).forEach((v, k) => { if (typeof v === 'string') body.append(k, v); });
+      body.set('合作方式', mode || '未選');
+      body.set('想要的品類', catList.filter((c) => picked[c]).join('、') || '未選');
+      body.set('來源頁面', document.referrer || location.href);
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
+      const fail = () => {
+        clearTimeout(timer);
+        this.setState({ sending: false, error: '這次沒有送出成功。請再按一次，或直接寫信到 sales@deya.tw、來電 02-8751-5757、加 LINE @deyabiz。' });
       };
-      Object.keys(extra).forEach((k) => {
-        let input = form.querySelector('input[type="hidden"][name="' + k + '"]');
-        if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = k; form.appendChild(input); }
-        input.value = extra[k];
-      });
-      form.setAttribute('action', 'https://formsubmit.co/sales@deya.tw');
-      form.setAttribute('method', 'POST');
-      try { localStorage.removeItem('deyabiz.quote'); } catch (err) {}
-      HTMLFormElement.prototype.submit.call(form);
       this.setState({ sending: true, error: '' });
+      fetch('https://script.google.com/macros/s/AKfycbyyhi6HTB5hVPQW26WVoQ_8Zq5iytXyJvyhqrDWlRdfF5FBvcr805b5GIvHM3CaMeBChg/exec', { method: 'POST', body, signal: ctrl ? ctrl.signal : undefined })
+        .then((r) => r.json())
+        .then((res) => {
+          if (!res || !res.ok) return fail();
+          clearTimeout(timer);
+          try { localStorage.removeItem('deyabiz.quote'); } catch (err) {}
+          location.href = '/contact/thanks/';
+        })
+        .catch(fail);
     };
     const reset = () => this.setState({ sent: false, sending: false, error: '', mode: '', cats: {} });
     const clearQuote = () => { try { localStorage.removeItem('deyabiz.quote'); } catch (e) {} this.setState({ quoteCleared: true }); };
