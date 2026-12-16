@@ -37,7 +37,11 @@ class Component extends DCLogic {
       new FormData(form).forEach((v, k) => { if (typeof v === 'string' && v.trim() && v !== '請選擇') body.append(k, v.trim()); });
       body.set('合作方式', mode || '未選');
       body.set('想要的品類', catList.filter((c) => picked[c]).join('、') || '未選');
-      body.set('來源頁面', document.referrer || location.href);
+      const pageNames = { '/': '首頁', '/gifting/': '企業禮贈頁', '/cases/taipei-dome/': '大巨蛋案例頁', '/subscribe/': '企業採購名單頁', '/privacy/': '個資告知頁', '/contact/': '預約諮詢頁' };
+      let from = '直接開啟';
+      try { if (document.referrer) { const u = new URL(document.referrer); from = u.host === location.host ? (pageNames[u.pathname] || u.pathname) : document.referrer; } } catch (err) {}
+      const cta = new URLSearchParams(location.search).get('cta') || '';
+      body.set('來源頁面', from + (cta ? '｜' + cta : ''));
       const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, 25000);
       const fail = () => {
